@@ -37,7 +37,7 @@ const Hero: React.FC = () => {
 
                     {/* Inner Code Block */}
                     <div className="code-block">
-                        <p><span className="text-primary">const</span> <span style={{ color: '#a855f7' }}>developer</span> =</p>
+                        <p><span className="text-primary">const</span> <span style={{ color: 'var(--secondary)' }}>developer</span> =</p>
                         <p>{'{'}</p>
                         <p style={{ paddingLeft: '20px' }}>stack: ['Node.js', 'React'],</p>
                         <p style={{ paddingLeft: '20px' }}>focus: 'backend-first architecture',</p>

@@ -11,11 +11,32 @@ html {
   --text-muted: #64748b;
   --white: #ffffff;
   --nav-height: 80px;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --section-alt-bg: #f1f5f9;
+  --badge-bg: #ede9fe;
 
   /* Gradients */
   --gradient-bg: linear-gradient(135deg, #f5f3ff 0%, #f8fafc 100%);
   --gradient-primary: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
   --gradient-card: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --hero-gradient: radial-gradient(circle at 50% 50%, #ffffff 0%, #f8fafc 100%);
+}
+
+[data-theme='dark'] {
+  --bg-color: #0f172a;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --white: #1e293b;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+  --section-alt-bg: #1e293b;
+  --badge-bg: #2e1065;
+
+  /* Gradients */
+  --gradient-bg: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+  --gradient-card: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  --hero-gradient: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
 }
 
 * {

@@ -187,7 +187,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project })
                 {project.impact && (
                     <div style={{ marginBottom: '24px' }}>
                         <h4 className="detail-label">Impact</h4>
-                        <p style={{ color: '#64748b', fontSize: '0.9rem', fontStyle: 'italic' }}>{project.impact}</p>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', fontStyle: 'italic' }}>{project.impact}</p>
                     </div>
                 )}
 
