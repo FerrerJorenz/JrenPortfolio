@@ -96,9 +96,8 @@ const projects: Project[] = [
     }
 ];
 
-const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
+const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project }) => {
     const [currentImg, setCurrentImg] = useState(0);
-    const [isHovered, setIsHovered] = useState(false);
 
     const nextImage = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -111,150 +110,36 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
     };
 
     return (
-        <div
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            style={{
-                background: '#f8fafc',
-                border: '1px solid #e2e8f0',
-                borderRadius: '24px',
-                padding: '32px',
-                display: 'flex',
-                flexDirection: window.innerWidth < 1100 ? 'column' : (index % 2 === 0 ? 'row' : 'row-reverse'),
-                gap: '48px',
-                boxShadow: '0 4px 20px -5px rgba(0, 0, 0, 0.1)',
-                transition: 'transform 0.3s ease',
-                width: '100%',
-                margin: '0 auto'
-            }}
-        >
+        <div className="project-card">
             {/* Project Image Carousel */}
-            <div style={{
-                flex: 2, // Larger image container for "whole picture"
-                borderRadius: '16px',
-                overflow: 'hidden',
-                position: 'relative',
-                boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                aspectRatio: '16 / 9',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#f8fafc' // Matches background to avoid "black space"
-            }}>
+            <div className="project-image-container">
                 <img
                     src={project.images[currentImg]}
                     alt={`${project.title} - Screenshot ${currentImg + 1}`}
-                    style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain', // Preserve full view
-                        display: 'block',
-                        transition: 'opacity 0.4s ease'
-                    }}
+                    className="project-img"
                 />
 
-                {/* Navigation Arrows - Premium Glassmorphism */}
+                {/* Navigation Arrows */}
                 {project.images.length > 1 && (
                     <>
-                        <button
-                            onClick={prevImage}
-                            style={{
-                                position: 'absolute',
-                                left: '16px',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                background: 'rgba(255, 255, 255, 0.2)',
-                                backdropFilter: 'blur(10px)',
-                                border: '1px solid rgba(255,255,255,0.3)',
-                                borderRadius: '50%',
-                                width: '48px',
-                                height: '48px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                zIndex: 10,
-                                opacity: isHovered ? 1 : 0,
-                                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                color: '#1e293b'
-                            }}
-                            onMouseOver={(e) => {
-                                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.6)';
-                                e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
-                            }}
-                            onMouseOut={(e) => {
-                                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)';
-                                e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
-                            }}
-                        >
+                        <button onClick={prevImage} className="nav-arrow nav-prev">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="15 18 9 12 15 6"></polyline>
                             </svg>
                         </button>
-                        <button
-                            onClick={nextImage}
-                            style={{
-                                position: 'absolute',
-                                right: '16px',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                background: 'rgba(255, 255, 255, 0.2)',
-                                backdropFilter: 'blur(10px)',
-                                border: '1px solid rgba(255,255,255,0.3)',
-                                borderRadius: '50%',
-                                width: '48px',
-                                height: '48px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                zIndex: 10,
-                                opacity: isHovered ? 1 : 0,
-                                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                color: '#1e293b'
-                            }}
-                            onMouseOver={(e) => {
-                                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.6)';
-                                e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
-                            }}
-                            onMouseOut={(e) => {
-                                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)';
-                                e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
-                            }}
-                        >
+                        <button onClick={nextImage} className="nav-arrow nav-next">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="9 18 15 12 9 6"></polyline>
                             </svg>
                         </button>
 
-                        {/* Pagination Dots - Discrete */}
-                        <div style={{
-                            position: 'absolute',
-                            bottom: '20px',
-                            left: '50%',
-                            transform: 'translateX(-50%)',
-                            display: 'flex',
-                            gap: '10px',
-                            padding: '8px 16px',
-                            background: 'rgba(255,255,255,0.5)',
-                            backdropFilter: 'blur(4px)',
-                            borderRadius: '20px',
-                            zIndex: 10,
-                            opacity: isHovered ? 1 : 0.6,
-                            transition: 'opacity 0.3s ease'
-                        }}>
+                        {/* Pagination Dots */}
+                        <div className="pagination-dots">
                             {project.images.map((_, i) => (
                                 <div
                                     key={i}
                                     onClick={(e) => { e.stopPropagation(); setCurrentImg(i); }}
-                                    style={{
-                                        width: i === currentImg ? '20px' : '8px',
-                                        height: '8px',
-                                        borderRadius: '4px',
-                                        background: i === currentImg ? 'var(--primary)' : 'rgba(0,0,0,0.2)',
-                                        cursor: 'pointer',
-                                        transition: 'all 0.3s ease'
-                                    }}
+                                    className={`dot ${i === currentImg ? 'dot-active' : 'dot-inactive'}`}
                                 />
                             ))}
                         </div>
@@ -263,31 +148,24 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
             </div>
 
             {/* Project Details */}
-            <div style={{ flex: 1, padding: '10px 0', display: 'flex', flexDirection: 'column' }}>
-                <h3 style={{ fontSize: '1.8rem', fontWeight: 700, marginBottom: '4px' }}>{project.title}</h3>
-                <p style={{ color: 'var(--primary)', fontWeight: 600, marginBottom: '20px' }}>{project.category}</p>
+            <div className="project-details">
+                <h3 className="project-title">{project.title}</h3>
+                <p className="proj-category">{project.category}</p>
 
-                <p style={{ color: '#475569', marginBottom: '24px', lineHeight: 1.6 }}>
+                <p className="project-desc">
                     {project.description}
                 </p>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', marginBottom: '24px' }}>
                     <div>
-                        <h4 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Role</h4>
-                        <p style={{ color: '#64748b', fontSize: '0.9rem' }}>{project.role}</p>
+                        <h4 className="detail-label">Role</h4>
+                        <p className="detail-value">{project.role}</p>
                     </div>
                     <div>
-                        <h4 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Tech Stack</h4>
-                        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                        <h4 className="detail-label">Tech Stack</h4>
+                        <div className="tech-stack">
                             {project.techStack.map(tag => (
-                                <span key={tag} style={{
-                                    background: '#ede9fe',
-                                    color: 'var(--primary)',
-                                    padding: '2px 10px',
-                                    borderRadius: '20px',
-                                    fontSize: '0.75rem',
-                                    fontWeight: 600
-                                }}>
+                                <span key={tag} className="tech-tag">
                                     {tag}
                                 </span>
                             ))}
@@ -296,10 +174,10 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                 </div>
 
                 <div style={{ marginBottom: project.impact ? '20px' : '0' }}>
-                    <h4 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Key Features</h4>
+                    <h4 className="detail-label">Key Features</h4>
                     <ul style={{ paddingLeft: '0', listStyle: 'none' }}>
                         {project.features.map(feat => (
-                            <li key={feat} style={{ marginBottom: '6px', color: '#64748b', fontSize: '0.9rem', display: 'flex' }}>
+                            <li key={feat} className="feature-item">
                                 <span style={{ color: 'var(--primary)', marginRight: '8px' }}>›</span> {feat}
                             </li>
                         ))}
@@ -308,7 +186,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
                 {project.impact && (
                     <div style={{ marginBottom: '24px' }}>
-                        <h4 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Impact</h4>
+                        <h4 className="detail-label">Impact</h4>
                         <p style={{ color: '#64748b', fontSize: '0.9rem', fontStyle: 'italic' }}>{project.impact}</p>
                     </div>
                 )}
@@ -319,26 +197,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                             href={project.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                background: 'var(--gradient-primary)',
-                                color: 'white',
-                                padding: '10px 24px',
-                                borderRadius: '12px',
-                                fontWeight: 600,
-                                fontSize: '0.9rem',
-                                boxShadow: '0 4px 6px -1px rgba(99, 102, 241, 0.4)',
-                                transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-                            }}
-                            onMouseOver={(e) => {
-                                e.currentTarget.style.transform = 'translateY(-2px)';
-                                e.currentTarget.style.boxShadow = '0 6px 12px -1px rgba(99, 102, 241, 0.5)';
-                            }}
-                            onMouseOut={(e) => {
-                                e.currentTarget.style.transform = 'translateY(0)';
-                                e.currentTarget.style.boxShadow = '0 4px 6px -1px rgba(99, 102, 241, 0.4)';
-                            }}
+                            className="project-link"
                         >
                             View Website
                             <span style={{ marginLeft: '8px' }}>↗</span>
@@ -352,20 +211,13 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
 const Projects: React.FC = () => {
     return (
-        <section id="projects" style={{
-            padding: '100px 24px',
-            background: 'linear-gradient(to bottom, #f8fafc, #f1f5f9)',
-            borderRadius: '32px',
-            marginTop: '40px',
-            maxWidth: '1400px',
-            margin: '40px auto'
-        }}>
-            <div className="container" style={{ marginBottom: '60px', maxWidth: '1200px' }}>
-                <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '16px' }}>Featured Projects</h2>
-                <p style={{ color: 'var(--text-muted)' }}>A selection of projects spanning from academic, work, and personal.</p>
+        <section id="projects" className="projects-section">
+            <div className="container projects-header">
+                <h2 className="projects-title">Featured Projects</h2>
+                <p className="text-muted">A selection of projects spanning from academic, work, and personal.</p>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '48px', padding: '0 24px' }}>
+            <div className="projects-list">
                 {projects.map((project, index) => (
                     <ProjectCard key={index} project={project} index={index} />
                 ))}

@@ -11,59 +11,26 @@ const Skills: React.FC = () => {
     ];
 
     return (
-        <section id="skills" style={{ background: '#ffffff', padding: '100px 0' }}>
+        <section id="skills" className="skills-section section-padding">
             <div className="container">
-                <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-                    <h2 style={{ fontSize: '2.5rem', fontWeight: 700, marginBottom: '16px' }}>Technical Skills</h2>
-                    <p style={{ color: 'var(--text-muted)' }}>The tools and technologies I have used to build robust, scalable solutions</p>
+                <div className="skills-header">
+                    <h2 className="skills-title">Technical Skills</h2>
+                    <p className="text-muted">The tools and technologies I have used to build robust, scalable solutions</p>
                 </div>
 
-                <div style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                    gap: '24px'
-                }}>
+                <div className="skills-grid">
                     {categories.map((cat) => (
-                        <div key={cat.title} style={{
-                            background: '#f1f5f9',
-                            padding: '32px',
-                            borderRadius: '16px',
-                            border: '1px solid #e2e8f0'
-                        }}>
-                            <div style={{ display: 'flex', alignItems: 'center', marginBottom: '24px' }}>
-                                <div style={{
-                                    width: '40px',
-                                    height: '40px',
-                                    background: '#ddd6fe',
-                                    color: 'var(--primary)',
-                                    borderRadius: '8px',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    marginRight: '12px',
-                                    fontWeight: 'bold'
-                                }}>
+                        <div key={cat.title} className="skill-card">
+                            <div className="skill-card-header">
+                                <div className="skill-icon">
                                     {cat.icon}
                                 </div>
-                                <h3 style={{ fontSize: '1.1rem', fontWeight: 600 }}>{cat.title}</h3>
+                                <h3 className="skill-card-title">{cat.title}</h3>
                             </div>
-                            <ul style={{ paddingLeft: '20px' }}>
+                            <ul className="skill-list">
                                 {cat.items.map(item => (
-                                    <li key={item} style={{
-                                        marginBottom: '8px',
-                                        color: '#475569',
-                                        fontSize: '0.95rem',
-                                        position: 'relative'
-                                    }}>
-                                        <span style={{
-                                            position: 'absolute',
-                                            left: '-20px',
-                                            top: '8px',
-                                            width: '6px',
-                                            height: '6px',
-                                            background: 'var(--primary)',
-                                            borderRadius: '50%'
-                                        }}></span>
+                                    <li key={item} className="skill-item">
+                                        <span className="skill-bullet"></span>
                                         {item}
                                     </li>
                                 ))}
